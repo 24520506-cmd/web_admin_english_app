@@ -1,0 +1,6 @@
+services:
+  admin:
+    build: .
+    ports:
+      - "127.0.0.1:${ADMIN_HTTP_PORT:-8081}:80"
+    restart: unless-stopped

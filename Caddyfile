@@ -1,0 +1,12 @@
+{$SITE_DOMAIN:doangay.duckdns.org} {
+        @adminRoot path /admin
+        redir @adminRoot /admin/ 308
+
+        handle_path /admin/* {
+                reverse_proxy 127.0.0.1:8081
+        }
+
+        handle {
+                reverse_proxy host.docker.internal:8080
+        }
+}
